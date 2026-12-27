@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:05,263
+This is Roundabout, a tool for shift workers who need to change a shift.
+
+2
+00:00:05,263 --> 00:00:10,527
+A direct swap often fails, because two people rarely want exactly each other's hours.
+
+3
+00:00:10,527 --> 00:00:16,893
+Here, a care worker needs to give away Monday morning for a parent-teacher meeting.
+
+4
+00:00:16,893 --> 00:00:21,896
+They choose the shifts they can work, in order of preference.
+
+5
+00:00:21,896 --> 00:00:25,534
+The reason for swapping stays in their browser.
+
+6
+00:00:25,534 --> 00:00:28,326
+Each team publishes its own agent network.
+
+7
+00:00:28,326 --> 00:00:34,707
+Before contacting any team, Roundabout asks for permission and shows exactly where the request will go.
+
+8
+00:00:34,707 --> 00:00:37,061
+The agents run in the browser.
+
+9
+00:00:37,061 --> 00:00:41,376
+Roundabout finds no direct swap, but it finds three circular exchanges.
+
+10
+00:00:41,376 --> 00:00:46,868
+In the first, you take Ana's shift, Ana takes Bruno's, and Bruno takes yours.
+
+11
+00:00:46,868 --> 00:00:48,438
+Every shift remains covered.
+
+12
+00:00:48,438 --> 00:00:51,789
+You can compare alternatives, including a four-person exchange.
+
+13
+00:00:51,789 --> 00:00:57,653
+The solver checks roles and rest periods, and explains why other shifts were rejected,
+
+14
+00:00:57,653 --> 00:01:01,842
+such as a night shift that leaves too little rest.
+
+15
+00:01:01,842 --> 00:01:03,774
+Saving a proposal requires confirmation.
+
+16
+00:01:03,774 --> 00:01:06,865
+The result is a draft that you can
+
+17
+00:01:06,865 --> 00:01:11,888
+download and share with coworkers and a supervisor, or add to your calendar.
+
+18
+00:01:11,888 --> 00:01:18,217
+The activity log shows which agents ran, which sites were contacted, and what you approved.
+
+19
+00:01:18,217 --> 00:01:23,699
+Each team site works independently and can be called by other agentic websites.
+
+20
+00:01:23,699 --> 00:01:29,603
+A team lead can also publish a new team as a downloadable static website,
+
+21
+00:01:29,603 --> 00:01:32,133
+without a server or an account.
+
+22
+00:01:32,133 --> 00:01:36,985
+Judges can try everything without a key, using the local planner,
+
+23
+00:01:36,985 --> 00:01:39,632
+or connect their own language model.
+
+24
+00:01:39,632 --> 00:01:43,602
+Roundabout is open source, including its reusable browser runtime.

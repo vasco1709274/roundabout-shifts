@@ -1,0 +1,70 @@
+{
+  "brand": "Roundabout",
+  "networks": [
+    {
+      "name": "roundabout",
+      "front_man": "coordinator",
+      "hocon": "./roundabout.network.json",
+      "description": "Finds circular shift exchanges across independently published team networks while preserving coverage, roles and rest periods.",
+      "tags": [
+        "shift-exchange",
+        "coordination",
+        "privacy"
+      ],
+      "sample_queries": [
+        "Find me a shift exchange",
+        "Find the shortest exchange",
+        "Show my saved proposals"
+      ],
+      "integrity": "sha256-yQ+WaY7VVXwK3Yv5I8XtzNdOkryUxAHpkz66qSTrMlo="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_mode": "browser-local-planner"
+  },
+  "allowed_peers": [
+    "https://vasco1709274.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only listed team networks after visitor consent, or a team URL explicitly added by the visitor."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "roundabout",
+        "front_man": "coordinator",
+        "aliases": [
+          "roundabout",
+          "coordinator"
+        ],
+        "url": "roundabout"
+      }
+    ],
+    "imports": [
+      "https://vasco1709274.github.io/roundabout-shifts/teams/hilltop/hilltop_shifts",
+      "https://vasco1709274.github.io/roundabout-shifts/teams/riverside/riverside_shifts",
+      "https://vasco1709274.github.io/roundabout-shifts/teams/westbridge/westbridge_shifts"
+    ]
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./app.js",
+    "agentTools": [
+      "find_cycles",
+      "save_proposal",
+      "list_proposals"
+    ]
+  }
+}

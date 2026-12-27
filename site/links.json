@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "roundabout": {
+      "hilltop": "https://vasco1709274.github.io/roundabout-shifts/teams/hilltop/hilltop_shifts",
+      "riverside": "https://vasco1709274.github.io/roundabout-shifts/teams/riverside/riverside_shifts",
+      "westbridge": "https://vasco1709274.github.io/roundabout-shifts/teams/westbridge/westbridge_shifts"
+    }
+  }
+}

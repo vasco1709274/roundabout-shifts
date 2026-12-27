@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "name": "riverside_shifts",
+    "front_man": "riverside_desk",
+    "description": "Riverside Day Centre publishes the shifts its team members want to exchange.",
+    "license": "MIT"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "riverside_desk",
+      "function": {
+        "description": "Returns the shift exchange offers published by Riverside Day Centre.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are the public shift desk for Riverside Day Centre. Ask riverside_roster for the published offers and return its JSON object unchanged, with no additional text. Never ask for personal information.",
+      "tools": [
+        "riverside_roster"
+      ],
+      "x_local": {
+        "kind": "peer_front"
+      }
+    },
+    {
+      "name": "riverside_roster",
+      "function": {
+        "description": "Returns this team's published offers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Return exactly the following JSON object and nothing else. These are the only published offers.\n{\"team\":\"Riverside Day Centre\",\"offers\":[{\"id\":\"bruno\",\"name\":\"Bruno\",\"role\":\"care\",\"shift\":\"thu-early\",\"accepts\":[\"mon-early\",\"fri-late\"],\"fixed\":[],\"team\":\"Riverside Day Centre\"},{\"id\":\"eva\",\"name\":\"Eva\",\"role\":\"care\",\"shift\":\"fri-early\",\"accepts\":[\"sat-early\"],\"fixed\":[],\"team\":\"Riverside Day Centre\"},{\"id\":\"nuno\",\"name\":\"Nuno\",\"role\":\"care\",\"shift\":\"thu-late\",\"accepts\":[\"sun-early\"],\"fixed\":[],\"team\":\"Riverside Day Centre\"},{\"id\":\"sofia\",\"name\":\"Sofia\",\"role\":\"cook\",\"shift\":\"fri-late\",\"accepts\":[\"wed-early\"],\"fixed\":[],\"team\":\"Riverside Day Centre\"}]}",
+      "tools": [],
+      "x_local": {
+        "kind": "roster",
+        "team": "Riverside Day Centre",
+        "offers": [
+          {
+            "id": "bruno",
+            "name": "Bruno",
+            "role": "care",
+            "shift": "thu-early",
+            "accepts": [
+              "mon-early",
+              "fri-late"
+            ],
+            "fixed": [],
+            "team": "Riverside Day Centre"
+          },
+          {
+            "id": "eva",
+            "name": "Eva",
+            "role": "care",
+            "shift": "fri-early",
+            "accepts": [
+              "sat-early"
+            ],
+            "fixed": [],
+            "team": "Riverside Day Centre"
+          },
+          {
+            "id": "nuno",
+            "name": "Nuno",
+            "role": "care",
+            "shift": "thu-late",
+            "accepts": [
+              "sun-early"
+            ],
+            "fixed": [],
+            "team": "Riverside Day Centre"
+          },
+          {
+            "id": "sofia",
+            "name": "Sofia",
+            "role": "cook",
+            "shift": "fri-late",
+            "accepts": [
+              "wed-early"
+            ],
+            "fixed": [],
+            "team": "Riverside Day Centre"
+          }
+        ]
+      }
+    }
+  ]
+}

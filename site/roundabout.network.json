@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "name": "roundabout",
+    "front_man": "coordinator",
+    "description": "Finds circular shift exchanges across independently published team networks while preserving coverage, roles and rest periods.",
+    "license": "MIT"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "link_labels": {
+    "https://vasco1709274.github.io/roundabout-shifts/teams/hilltop/hilltop_shifts": "Hilltop Care Home",
+    "https://vasco1709274.github.io/roundabout-shifts/teams/riverside/riverside_shifts": "Riverside Day Centre",
+    "https://vasco1709274.github.io/roundabout-shifts/teams/westbridge/westbridge_shifts": "Westbridge Home Care"
+  },
+  "tools": [
+    {
+      "name": "coordinator",
+      "function": {
+        "description": "Coordinates shift exchange searches and draft proposals.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are Roundabout, a shift exchange assistant. For requests to find exchanges, delegate to matching_agent. For requests to save an exchange or list saved proposals, delegate to proposal_agent. Only save when the user explicitly asks. Pass the user's request through unchanged. Explain results briefly in plain English. You cannot contact coworkers or change an employer's roster; saved items are draft proposals.",
+      "tools": [
+        "matching_agent",
+        "proposal_agent"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "sensitive_text"
+          ]
+        }
+      },
+      "x_local": {
+        "kind": "coordinator"
+      }
+    },
+    {
+      "name": "matching_agent",
+      "function": {
+        "description": "Collects published offers from team networks and computes valid exchanges.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Ask each connected team network for its published shift offers. Send only a generic request for offers; never include the user's private information. Then call website_find_cycles with sort balanced, shortest, or mine. The website computes exchanges from the actual team responses and the user's local profile. Report the result accurately, including any team that declined or failed.",
+      "tools": [
+        "https://vasco1709274.github.io/roundabout-shifts/teams/hilltop/hilltop_shifts",
+        "https://vasco1709274.github.io/roundabout-shifts/teams/riverside/riverside_shifts",
+        "https://vasco1709274.github.io/roundabout-shifts/teams/westbridge/westbridge_shifts",
+        "website_find_cycles"
+      ],
+      "allow": {
+        "destinations": {}
+      },
+      "x_local": {
+        "kind": "matching"
+      }
+    },
+    {
+      "name": "proposal_agent",
+      "function": {
+        "description": "Saves a user-selected draft exchange or lists saved proposals.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "If the user explicitly asks to save an exchange, call website_save_proposal with the exact exchange id. If they ask to see saved proposals, call website_list_proposals. Do nothing else.",
+      "tools": [
+        "website_save_proposal",
+        "website_list_proposals"
+      ],
+      "x_local": {
+        "kind": "proposal"
+      }
+    },
+    {
+      "name": "website_find_cycles",
+      "toolbox": "website_find_cycles"
+    },
+    {
+      "name": "website_save_proposal",
+      "toolbox": "website_save_proposal"
+    },
+    {
+      "name": "website_list_proposals",
+      "toolbox": "website_list_proposals"
+    }
+  ]
+}

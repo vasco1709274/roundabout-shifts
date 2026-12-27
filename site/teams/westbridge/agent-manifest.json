@@ -1,0 +1,52 @@
+{
+  "brand": "Westbridge Home Care",
+  "networks": [
+    {
+      "name": "westbridge_shifts",
+      "front_man": "westbridge_desk",
+      "hocon": "./westbridge_shifts.network.json",
+      "description": "Westbridge Home Care publishes the shifts its team members want to exchange.",
+      "tags": [
+        "shift-exchange",
+        "roundabout"
+      ],
+      "sample_queries": [
+        "Which shifts can your team exchange?"
+      ],
+      "integrity": "sha256-imt5RqYNY0xVI5gdNk4/G/5RA+0BQJm1rQ1ftM6A7Ig="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_mode": "browser-local-planner"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This team publishes read-only offers and contacts no other sites."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "westbridge_shifts",
+        "front_man": "westbridge_desk",
+        "aliases": [
+          "westbridge_shifts",
+          "westbridge_desk"
+        ],
+        "url": "westbridge_shifts"
+      }
+    ],
+    "imports": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  }
+}

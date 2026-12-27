@@ -1,0 +1,52 @@
+{
+  "brand": "Riverside Day Centre",
+  "networks": [
+    {
+      "name": "riverside_shifts",
+      "front_man": "riverside_desk",
+      "hocon": "./riverside_shifts.network.json",
+      "description": "Riverside Day Centre publishes the shifts its team members want to exchange.",
+      "tags": [
+        "shift-exchange",
+        "roundabout"
+      ],
+      "sample_queries": [
+        "Which shifts can your team exchange?"
+      ],
+      "integrity": "sha256-dJ15kiNkeHZEgCpaww05M+jZeX0s7c8Gi43uVA4/RVY="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_mode": "browser-local-planner"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This team publishes read-only offers and contacts no other sites."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "riverside_shifts",
+        "front_man": "riverside_desk",
+        "aliases": [
+          "riverside_shifts",
+          "riverside_desk"
+        ],
+        "url": "riverside_shifts"
+      }
+    ],
+    "imports": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  }
+}

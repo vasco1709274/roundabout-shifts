@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>{{NAME}} — Roundabout team</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script type="module" src="../../team.js"></script>
+</head>
+<body data-team="{{ID}}">
+<header class="topbar"><a class="brand" href="../../"><span class="logo" aria-hidden="true">↻</span> Roundabout</a><a href="../../">Back to exchange</a></header>
+<main>
+<section class="page-head"><p class="eyebrow">Independent team website · Fictional demo data</p><h1>{{NAME}}</h1><p class="lede">{{DESCRIPTION}}</p></section>
+<section class="card">
+<div class="card-head"><h2>Published shift offers</h2><button id="run-team" class="button primary">Ask this team's agent</button></div>
+<p class="muted">Network address: <code id="network-url"></code></p>
+<div id="team-table" class="table-wrap"></div>
+<pre id="team-output" class="code-preview hidden" aria-live="polite"></pre>
+</section>
+</main>
+</body>
+</html>

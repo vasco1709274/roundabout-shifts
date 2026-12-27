@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Roundabout — Circular shift exchanges</title>
+  <meta name="description" content="Find circular shift exchanges across independent team websites. Every shift stays covered, and your private details stay in your browser.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="logo" aria-hidden="true">↻</span> Roundabout</a>
+    <nav aria-label="Main">
+      <button class="nav active" data-view="exchange">Exchange</button>
+      <button class="nav" data-view="proposals">Proposals <span id="proposal-count" class="count">0</span></button>
+      <button class="nav" data-view="publish">Publish a team</button>
+      <button class="nav" data-view="activity">Activity &amp; safety</button>
+    </nav>
+    <button id="settings-button" class="button secondary small"><span class="dot"></span><span id="mode-label">Local planner</span></button>
+  </header>
+
+  <main id="main">
+    <section id="view-exchange" class="view">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Shift exchanges between independent teams</p>
+          <h1>No direct swap?<br><em>Take the roundabout.</em></h1>
+          <p class="lede">You take Ana’s shift, Ana takes Bruno’s, Bruno takes yours. Roundabout finds the circle, checks every handover, and keeps your reason for swapping private.</p>
+        </div>
+        <div class="hero-side">
+          <div class="week-label">Week of 18–24 January 2027</div>
+          <p><span class="demo-badge">Demo data</span> Three fictional care teams. Edit your shift or connect your own team.</p>
+          <div class="mini-stats" id="mini-stats"></div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="card profile-card" aria-labelledby="profile-title">
+          <div class="card-head"><div><span class="step">1</span><h2 id="profile-title">Your shift</h2></div><button id="reset-profile" class="link">Reset</button></div>
+          <form id="profile-form">
+            <label>Role<select id="role"></select></label>
+            <label>Shift you want to give away<select id="shift"></select></label>
+            <fieldset>
+              <legend>Shifts you can work <span class="hint">Select in order of preference</span></legend>
+              <div id="availability" class="availability"></div>
+            </fieldset>
+            <div class="private-box">
+              <div class="private-title"><span aria-hidden="true">▣</span> Private to this browser</div>
+              <label>Another shift you must keep<select id="fixed"></select></label>
+              <label>Why are you swapping? <span class="hint">Optional</span><input id="note" maxlength="160" autocomplete="off"></label>
+            </div>
+            <button class="button secondary full" type="submit" id="apply-profile">Update my shift</button>
+          </form>
+        </aside>
+
+        <section class="center" aria-label="Find and review exchanges">
+          <div class="card">
+            <div class="card-head"><div><span class="step">2</span><h2>Connect teams</h2></div><span class="muted small-text">You approve every connection</span></div>
+            <div id="teams" class="teams"></div>
+            <details class="connect-more">
+              <summary>Connect another team or add a colleague</summary>
+              <form id="custom-peer-form" class="inline-form">
+                <label>Published team network URL<input id="custom-peer-url" type="url" placeholder="https://example.org/team/team_shifts" required></label>
+                <button class="button secondary" type="submit">Add team</button>
+              </form>
+              <form id="colleague-form" class="colleague-form">
+                <p class="muted small-text">Or add a colleague’s offer locally. Use a nickname, not personal details.</p>
+                <div class="form-grid">
+                  <label>Nickname<input id="col-name" maxlength="40" required></label>
+                  <label>Role<select id="col-role"></select></label>
+                  <label>Their shift<select id="col-shift"></select></label>
+                  <label>Shift they can take<select id="col-accepts"></select></label>
+                </div>
+                <button class="button secondary" type="submit">Add colleague</button>
+              </form>
+              <div id="extras"></div>
+            </details>
+            <div class="search-row">
+              <label class="compact">Rank by<select id="sort">
+                <option value="balanced">Fairest for everyone</option>
+                <option value="shortest">Fewest people</option>
+                <option value="mine">My preferences</option>
+              </select></label>
+              <button id="find" class="button primary">Find my exchange <span aria-hidden="true">→</span></button>
+              <button id="cancel-run" class="button secondary hidden" type="button">Stop</button>
+            </div>
+          </div>
+
+          <div class="card results-card" id="results-card" aria-live="polite">
+            <div class="card-head"><div><span class="step">3</span><h2>Review exchanges</h2></div><span id="result-count" class="muted small-text"></span></div>
+            <div id="results"></div>
+          </div>
+        </section>
+
+        <aside class="card assistant" aria-labelledby="assistant-title">
+          <div class="card-head"><div><span class="agent-icon" aria-hidden="true">✦</span><h2 id="assistant-title">Roundabout agents</h2></div></div>
+          <div class="agent-map" id="agent-map"></div>
+          <div id="chat" class="chat" aria-live="polite"></div>
+          <div class="suggestions">
+            <button data-prompt="Find the shortest exchange">Shortest exchange</button>
+            <button data-prompt="Show my saved proposals">Saved proposals</button>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label class="sr-only" for="chat-input">Message the agents</label>
+            <input id="chat-input" maxlength="1000" placeholder="Ask for a shift exchange…" autocomplete="off">
+            <button class="button primary" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <div class="trace-head"><h3>Live activity</h3><button class="link" data-view="activity">View all</button></div>
+          <ol id="mini-trace" class="mini-trace"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-proposals" class="view hidden">
+      <div class="page-head"><p class="eyebrow">Your drafts</p><h1>Exchange proposals</h1><p class="lede">Saved proposals stay in this browser. Download one to share with coworkers and your supervisor. Nothing is sent automatically, and no roster changes until everyone agrees.</p></div>
+      <div id="proposal-list"></div>
+    </section>
+
+    <section id="view-publish" class="view hidden">
+      <div class="page-head"><p class="eyebrow">Open publishing tool</p><h1>Give your team an agent</h1><p class="lede">Create a complete static agentic website for your team. Download the ZIP and host it anywhere with HTTPS. No account or server is needed.</p></div>
+      <div class="publish-grid">
+        <form id="publish-form" class="card">
+          <label>Team name<input id="pub-name" maxlength="60" value="Community Kitchen" required></label>
+          <p class="notice">Everything you publish here is public. Use nicknames and get each person’s permission before publishing their availability.</p>
+          <div id="pub-offers"></div>
+          <div class="button-row">
+            <button type="button" id="pub-add" class="button secondary">Add participant</button>
+            <button type="button" id="pub-import-button" class="button secondary">Import CSV</button>
+            <input id="pub-import" type="file" accept=".csv,text/csv" class="hidden">
+          </div>
+          <p class="muted small-text">CSV columns: <code>name,role,shift,accepts</code>. Example: <code>Sam,care,wed-late,mon-early|thu-early</code>. Roles: care, driver, cook.</p>
+          <label class="check"><input type="checkbox" id="pub-consent" required> I have permission to publish these shift offers.</label>
+          <div class="button-row">
+            <button type="submit" class="button primary">Download team website (.zip)</button>
+            <button type="button" id="pub-try" class="button secondary">Try this team locally</button>
+          </div>
+          <p id="pub-status" role="status"></p>
+        </form>
+        <div class="card">
+          <div class="card-head"><h2>Published network preview</h2></div>
+          <pre id="pub-preview" class="code-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-activity" class="view hidden">
+      <div class="page-head"><p class="eyebrow">Transparency</p><h1>Activity &amp; safety</h1><p class="lede">See which agents ran, which sites were contacted, and what you approved. Private notes and API keys are excluded from this log.</p></div>
+      <div class="safety-grid">
+        <div class="card"><h2>Privacy</h2><p>Your reason for swapping and your own profile remain in this browser. Team agents receive only a generic request for published offers.</p><button id="revoke" class="button secondary">Revoke connection permissions</button></div>
+        <div class="card"><h2>Published files</h2><p>Inspect the declarative network that runs this website.</p><div class="button-row"><a class="button secondary" href="./agent-manifest.json" target="_blank" rel="noopener">Manifest</a><a class="button secondary" href="./roundabout.network.json" target="_blank" rel="noopener">Agent network</a><a class="button secondary" href="./links.json" target="_blank" rel="noopener">Team links</a></div></div>
+        <div class="card"><h2>Check a network</h2><p>Validate a public agent network without running its agents.</p><form id="inspect-form"><label>Network URL<input id="inspect-url" type="url" placeholder="https://example.org/agents/network" required></label><button class="button secondary" type="submit">Inspect network</button></form><p id="inspect-result" role="status"></p></div>
+      </div>
+      <div class="card"><div class="card-head"><h2>Session activity</h2><button id="export-trace" class="button secondary small">Download log</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Event</th><th>Details</th></tr></thead><tbody id="trace-table"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <footer><span>Roundabout · Open-source shift exchange for the open agentic web</span><span>Demo teams and participants are fictional.</span></footer>
+
+  <dialog id="decision-dialog" aria-labelledby="decision-title">
+    <p class="eyebrow" id="decision-kind">Your permission</p>
+    <h2 id="decision-title"></h2>
+    <p id="decision-description"></p>
+    <div id="decision-destination" class="destination"></div>
+    <div id="decision-preview"></div>
+    <div id="decision-actions" class="dialog-actions"></div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <p class="eyebrow">Inference</p>
+      <h2 id="settings-title">Model settings</h2>
+      <label class="radio"><input type="radio" name="mode" value="local" checked> <span><strong>Local planner</strong><small>Free, works without a key, and uses deterministic rules.</small></span></label>
+      <label class="radio"><input type="radio" name="mode" value="byok"> <span><strong>Use my language model</strong><small>Any OpenAI-compatible router that supports streaming, tools, and browser CORS.</small></span></label>
+      <div id="byok-fields">
+        <label>Provider<select id="provider">
+          <option value="https://api.otari.ai/api/v1">Otari</option>
+          <option value="https://api.openai.com/v1">OpenAI</option>
+          <option value="https://openrouter.ai/api/v1">OpenRouter</option>
+          <option value="http://localhost:11434/v1">Local model server (Ollama)</option>
+          <option value="custom">Custom router</option>
+        </select></label>
+        <label>Router base URL<input id="router-url" type="url" value="https://api.otari.ai/api/v1"></label>
+        <label>Model<input id="model-name" value="alibaba/qwen3.8-flash"></label>
+        <label>API key<input id="api-key" type="password" autocomplete="off" spellcheck="false"></label>
+        <p class="muted small-text">Your key is kept only in memory and is sent only to the router you select. Team websites never receive it.</p>
+      </div>
+      <p id="settings-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="clear-key" class="button secondary">Clear key</button><button type="button" id="close-settings" class="button secondary">Cancel</button><button type="submit" class="button primary">Save settings</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" class="toast hidden"></div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "name": "westbridge_shifts",
+    "front_man": "westbridge_desk",
+    "description": "Westbridge Home Care publishes the shifts its team members want to exchange.",
+    "license": "MIT"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "westbridge_desk",
+      "function": {
+        "description": "Returns the shift exchange offers published by Westbridge Home Care.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are the public shift desk for Westbridge Home Care. Ask westbridge_roster for the published offers and return its JSON object unchanged, with no additional text. Never ask for personal information.",
+      "tools": [
+        "westbridge_roster"
+      ],
+      "x_local": {
+        "kind": "peer_front"
+      }
+    },
+    {
+      "name": "westbridge_roster",
+      "function": {
+        "description": "Returns this team's published offers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Return exactly the following JSON object and nothing else. These are the only published offers.\n{\"team\":\"Westbridge Home Care\",\"offers\":[{\"id\":\"ines\",\"name\":\"Inês\",\"role\":\"care\",\"shift\":\"sat-early\",\"accepts\":[\"mon-early\"],\"fixed\":[],\"team\":\"Westbridge Home Care\"},{\"id\":\"rui\",\"name\":\"Rui\",\"role\":\"care\",\"shift\":\"sun-early\",\"accepts\":[\"mon-early\"],\"fixed\":[],\"team\":\"Westbridge Home Care\"},{\"id\":\"marta\",\"name\":\"Marta\",\"role\":\"driver\",\"shift\":\"wed-early\",\"accepts\":[\"tue-late\"],\"fixed\":[],\"team\":\"Westbridge Home Care\"},{\"id\":\"pedro\",\"name\":\"Pedro\",\"role\":\"care\",\"shift\":\"tue-late\",\"accepts\":[\"fri-early\"],\"fixed\":[\"wed-early\"],\"team\":\"Westbridge Home Care\"}]}",
+      "tools": [],
+      "x_local": {
+        "kind": "roster",
+        "team": "Westbridge Home Care",
+        "offers": [
+          {
+            "id": "ines",
+            "name": "Inês",
+            "role": "care",
+            "shift": "sat-early",
+            "accepts": [
+              "mon-early"
+            ],
+            "fixed": [],
+            "team": "Westbridge Home Care"
+          },
+          {
+            "id": "rui",
+            "name": "Rui",
+            "role": "care",
+            "shift": "sun-early",
+            "accepts": [
+              "mon-early"
+            ],
+            "fixed": [],
+            "team": "Westbridge Home Care"
+          },
+          {
+            "id": "marta",
+            "name": "Marta",
+            "role": "driver",
+            "shift": "wed-early",
+            "accepts": [
+              "tue-late"
+            ],
+            "fixed": [],
+            "team": "Westbridge Home Care"
+          },
+          {
+            "id": "pedro",
+            "name": "Pedro",
+            "role": "care",
+            "shift": "tue-late",
+            "accepts": [
+              "fri-early"
+            ],
+            "fixed": [
+              "wed-early"
+            ],
+            "team": "Westbridge Home Care"
+          }
+        ]
+      }
+    }
+  ]
+}
