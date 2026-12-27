@@ -1,0 +1,52 @@
+{
+  "brand": "Hilltop Care Home",
+  "networks": [
+    {
+      "name": "hilltop_shifts",
+      "front_man": "hilltop_desk",
+      "hocon": "./hilltop_shifts.network.json",
+      "description": "Hilltop Care Home publishes the shifts its team members want to exchange.",
+      "tags": [
+        "shift-exchange",
+        "roundabout"
+      ],
+      "sample_queries": [
+        "Which shifts can your team exchange?"
+      ],
+      "integrity": "sha256-OUEL0nL1xJwWywcL22c3ws58OS6sY04UiWCwHHw1AU0="
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "default_mode": "browser-local-planner"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This team publishes read-only offers and contacts no other sites."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hilltop_shifts",
+        "front_man": "hilltop_desk",
+        "aliases": [
+          "hilltop_shifts",
+          "hilltop_desk"
+        ],
+        "url": "hilltop_shifts"
+      }
+    ],
+    "imports": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  }
+}

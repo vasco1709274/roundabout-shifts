@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "name": "hilltop_shifts",
+    "front_man": "hilltop_desk",
+    "description": "Hilltop Care Home publishes the shifts its team members want to exchange.",
+    "license": "MIT"
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "hilltop_desk",
+      "function": {
+        "description": "Returns the shift exchange offers published by Hilltop Care Home.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are the public shift desk for Hilltop Care Home. Ask hilltop_roster for the published offers and return its JSON object unchanged, with no additional text. Never ask for personal information.",
+      "tools": [
+        "hilltop_roster"
+      ],
+      "x_local": {
+        "kind": "peer_front"
+      }
+    },
+    {
+      "name": "hilltop_roster",
+      "function": {
+        "description": "Returns this team's published offers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The complete request."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Return exactly the following JSON object and nothing else. These are the only published offers.\n{\"team\":\"Hilltop Care Home\",\"offers\":[{\"id\":\"ana\",\"name\":\"Ana\",\"role\":\"care\",\"shift\":\"wed-late\",\"accepts\":[\"thu-early\",\"thu-late\"],\"fixed\":[],\"team\":\"Hilltop Care Home\"},{\"id\":\"carla\",\"name\":\"Carla\",\"role\":\"cook\",\"shift\":\"wed-early\",\"accepts\":[\"mon-early\"],\"fixed\":[],\"team\":\"Hilltop Care Home\"},{\"id\":\"diego\",\"name\":\"Diego\",\"role\":\"care\",\"shift\":\"mon-night\",\"accepts\":[\"mon-early\"],\"fixed\":[],\"team\":\"Hilltop Care Home\"},{\"id\":\"lucia\",\"name\":\"Lúcia\",\"role\":\"driver\",\"shift\":\"tue-late\",\"accepts\":[\"wed-early\"],\"fixed\":[],\"team\":\"Hilltop Care Home\"}]}",
+      "tools": [],
+      "x_local": {
+        "kind": "roster",
+        "team": "Hilltop Care Home",
+        "offers": [
+          {
+            "id": "ana",
+            "name": "Ana",
+            "role": "care",
+            "shift": "wed-late",
+            "accepts": [
+              "thu-early",
+              "thu-late"
+            ],
+            "fixed": [],
+            "team": "Hilltop Care Home"
+          },
+          {
+            "id": "carla",
+            "name": "Carla",
+            "role": "cook",
+            "shift": "wed-early",
+            "accepts": [
+              "mon-early"
+            ],
+            "fixed": [],
+            "team": "Hilltop Care Home"
+          },
+          {
+            "id": "diego",
+            "name": "Diego",
+            "role": "care",
+            "shift": "mon-night",
+            "accepts": [
+              "mon-early"
+            ],
+            "fixed": [],
+            "team": "Hilltop Care Home"
+          },
+          {
+            "id": "lucia",
+            "name": "Lúcia",
+            "role": "driver",
+            "shift": "tue-late",
+            "accepts": [
+              "wed-early"
+            ],
+            "fixed": [],
+            "team": "Hilltop Care Home"
+          }
+        ]
+      }
+    }
+  ]
+}
